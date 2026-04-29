@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SITTA - Sistem Pemesanan Bahan Ajar UT</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f5f5f5;
+            color:#333;
+        }
+
+        header{
+            background:#1e1e1e;
+            color:white;
+            padding:20px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin-left:15px;
+        }
+
+        .hero{
+            background:#0066cc;
+            color:white;
+            text-align:center;
+            padding:60px 20px;
+        }
+
+        .hero button{
+            margin-top:15px;
+            padding:10px 20px;
+            border:none;
+            background:white;
+            color:#0066cc;
+            cursor:pointer;
+            border-radius:5px;
+        }
+
+        section{
+            padding:40px 20px;
+        }
+
+        .card-container{
+            display:flex;
+            gap:20px;
+            flex-wrap:wrap;
+        }
+
+        .card{
+            background:white;
+            width:250px;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 2px 5px rgba(0,0,0,0.2);
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:scale(1.05);
+        }
+
+        input{
+            padding:10px;
+            margin-top:10px;
+            width:300px;
+        }
+
+        button{
+            padding:10px;
+            border:none;
+            background:#0066cc;
+            color:white;
+            cursor:pointer;
+            border-radius:5px;
+            margin-top:10px;
+        }
+
+        form{
+            display:flex;
+            flex-direction:column;
+            width:300px;
+            gap:10px;
+        }
+
+        #hasil,
+        #statusModul{
+            margin-top:15px;
+            font-weight:bold;
+        }
+
+        footer{
+            background:#1e1e1e;
+            color:white;
+            text-align:center;
+            padding:15px;
+            margin-top:40px;
+        }
+
+        @media(max-width:768px){
+
+            header{
+                flex-direction:column;
+                gap:10px;
+            }
+
+            .card-container{
+                flex-direction:column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <h1>SITTA</h1>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Bahan Ajar</a>
+            <a href="#">Pemesanan</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="hero">
+
+            <h2>Sistem Pemesanan dan Distribusi Bahan Ajar UT</h2>
+
+            <p>
+                Sistem kebutuhan proses pemesanan dan distribusi bahan ajar Universitas Terbuka.
+            </p>
+
+            <button onclick="infoDistribusi()">
+                Info Distribusi
+            </button>
+
+        </section>
+
+        <section>
+
+            <h2>Daftar Bahan Ajar</h2>
+
+            <br>
+
+            <div class="card-container">
+
+                <div class="card" onclick="pilihModul('MSIM4206 - Sistem Informasi')">
+
+                    <h3>Modul Sistem Informasi</h3>
+
+                    <br>
+
+                    <p>Kode: MSIM4206</p>
+
+                </div>
+
+                <div class="card" onclick="pilihModul('MSIM4311 - Basis Data')">
+
+                    <h3>Modul Basis Data</h3>
+
+                    <br>
+
+                    <p>Kode: MSIM4311</p>
+
+                </div>
+
+                <div class="card" onclick="pilihModul('MSIM4312 - Analisis Sistem')">
+
+                    <h3>Modul Analisis Sistem</h3>
+
+                    <br>
+
+                    <p>Kode: MSIM4312</p>
+
+                </div>
+
+            </div>
+
+            <br><br>
+
+            <h3>Cek Ketersediaan Modul</h3>
+
+            <input
+                type="text"
+                id="kodeModul"
+                placeholder="Masukkan Kode Modul"
+            >
+
+            <br>
+
+            <button onclick="cekModul()">
+                Cek Modul
+            </button>
+
+            <p id="statusModul"></p>
+
+        </section>
+
+        <section>
+
+            <h2>Form Pemesanan Bahan Ajar</h2>
+
+            <br>
+
+            <form id="formPemesanan">
+
+                <input
+                    type="text"
+                    id="nama"
+                    placeholder="Masukkan Nama Mahasiswa"
+                >
+
+                <input
+                    type="text"
+                    id="nim"
+                    placeholder="Masukkan NIM"
+                >
+
+                <input
+                    type="number"
+                    id="jumlah"
+                    placeholder="Jumlah Modul"
+                >
+
+                <button type="submit">
+                    Ajukan Pemesanan
+                </button>
+
+            </form>
+
+            <p id="hasil"></p>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>
+            © 2026 SITTA Universitas Terbuka
+        </p>
+
+    </footer>
+
+    <script>
+
+        // Info distribusi
+        function infoDistribusi(){
+
+            alert(
+                "Distribusi bahan ajar semester aktif sedang dibuka."
+            );
+
+        }
+
+        // Klik card bahan ajar
+        function pilihModul(modul){
+
+            alert(
+                "Anda memilih bahan ajar: " + modul
+            );
+
+        }
+
+        // Cek kode modul
+        function cekModul(){
+
+            const kode =
+                document
+                .getElementById("kodeModul")
+                .value
+                .toUpperCase();
+
+            const status =
+                document
+                .getElementById("statusModul");
+
+            if(
+                kode === "MSIM4206" ||
+                kode === "MSIM4311" ||
+                kode === "MSIM4312"
+            ){
+
+                status.innerHTML =
+                    "Modul tersedia";
+
+                status.style.color =
+                    "green";
+
+            } else {
+
+                status.innerHTML =
+                    "Error: Modul tidak tersedia";
+
+                status.style.color =
+                    "red";
+
+            }
+
+        }
+
+        // Form pemesanan
+        const form =
+            document.getElementById("formPemesanan");
+
+        const hasil =
+            document.getElementById("hasil");
+
+        form.addEventListener(
+            "submit",
+
+            function(event){
+
+                event.preventDefault();
+
+                const nama =
+                    document.getElementById("nama").value;
+
+                const nim =
+                    document.getElementById("nim").value;
+
+                const jumlah =
+                    document.getElementById("jumlah").value;
+
+                if(
+                    nama === "" ||
+                    nim === "" ||
+                    jumlah === ""
+                ){
+
+                    hasil.innerHTML =
+                        "Semua data wajib diisi!";
+
+                    hasil.style.color =
+                        "red";
+
+                    return;
+
+                }
+
+                hasil.innerHTML =
+                    "Pemesanan berhasil diproses untuk " +
+                    nama +
+                    " dengan jumlah modul " +
+                    jumlah;
+
+                hasil.style.color =
+                    "green";
+
+                form.reset();
+
+            }
+
+        );
+
+    </script>
+
+</body>
+</html>

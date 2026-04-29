@@ -1,0 +1,86 @@
+* {
+    .hero {
+        text-align: center;
+        padding: 60px 20px;
+        background-color: orange;
+        color: white;
+    }
+    
+    .hero button {
+        margin-top: 15px;
+        padding: 10px 20px;
+        border: none;
+        background-color: black;
+        color: white;
+        cursor: pointer;
+    }
+    
+    section {
+        padding: 40px 20px;
+    }
+    
+    .card-container {
+        display: flex;
+        gap: 20px;
+    }
+    
+    .card {
+        b.card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 200px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+    }
+
+    .card:hover {
+        transform: scale(1.05);
+    }
+    
+    form {
+        display: flex;
+        flex-direction: column;
+        width: 300px;
+        gap: 10px;
+    }
+    
+    input {
+        padding: 10px;
+    }
+    
+    button {
+        padding: 10px;
+        background-color: orange;
+        border: none;
+        color: white;
+        cursor: pointer;
+    }
+    
+    button:hover {
+        background-color: darkorange;
+    }
+    
+    #hasil {
+        margin-top: 20px;
+        font-weight: bold;
+    }
+    
+    footer {
+        background-color: #222;
+        color: white;
+        text-align: center;
+        padding: 15px;
+    }
+    
+    @media screen and (max-width: 768px) {
+        .card-container {
+            flex-direction: column;
+        }
+    
+        header {
+            flex-direction: column;
+        }
+    }
